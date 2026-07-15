@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitPath</title>
+
+    <link
+
+        rel="stylesheet"
+
+        href="{{ url_for('static', filename='style.css') }}"
+
+    >
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>FitPath</h1>
+
+        <p class="subtitle">
+
+            Calculate your BMI and begin your fitness journey.
+
+        </p>
+
+        <form method="POST">
+
+            <!-- your form fields here -->
+
+        </form>
+
+        {% if result %}
+
+            <!-- your results here -->
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>
+
+
+<form method="POST">
+
+    <label for="height">Height in centimetres</label>
+
+    <input
+
+        id="height"
+
+        name="height"
+
+        type="number"
+
+        min="100"
+
+        max="250"
+
+        step="0.1"
+
+        required
+
+    >
+
+    <label for="weight">Weight in kilograms</label>
+
+    <input
+
+        id="weight"
+
+        name="weight"
+
+        type="number"
+
+        min="25"
+
+        max="300"
+
+        step="0.1"
+
+        required
+
+    >
+
+    <label for="age">Age</label>
+
+    <input
+
+        id="age"
+
+        name="age"
+
+        type="number"
+
+        min="14"
+
+        max="100"
+
+        required
+
+    >
+
+    <label for="sex">Sex used for calorie estimation</label>
+
+    <select id="sex" name="sex" required>
+
+        <option value="Male">Male</option>
+
+        <option value="Female">Female</option>
+
+    </select>
+
+    <label for="activity">Activity level</label>
+
+    <select id="activity" name="activity" required>
+
+        <option value="Sedentary">Sedentary</option>
+
+        <option value="Lightly active">Lightly active</option>
+
+        <option value="Moderately active">Moderately active</option>
+
+        <option value="Very active">Very active</option>
+
+    </select>
+
+    <label for="goal">Fitness goal</label>
+
+    <select id="goal" name="goal" required>
+
+        <option value="Lose weight">Lose weight</option>
+
+        <option value="Maintain weight">Maintain weight</option>
+
+        <option value="Gain weight">Gain weight</option>
+
+    </select>
+
+    <button type="submit">Create My FitPath</button>
+
+</form>
+
+{% if result %}
+    <section class="result">
+        <h2>Your FitPath</h2>
+
+        <div class="metrics">
+            <div class="metric-card">
+                <span>BMI</span>
+                <strong>{{ result.bmi }}</strong>
+                <small>{{ result.category }}</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Maintenance</span>
+                <strong>{{ result.maintenance }}</strong>
+                <small>kcal/day</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Daily target</span>
+                <strong>{{ result.target }}</strong>
+                <small>kcal/day</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Protein</span>
+                <strong>
+                    {{ result.protein_low }}–{{ result.protein_high }}
+                </strong>
+                <small>grams/day</small>
+            </div>
+        </div>
+    </section>
+{% endif %}
